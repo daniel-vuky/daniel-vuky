@@ -1,0 +1,39 @@
+name: Activity
+
+on:
+  schedule:
+    - cron: "0 17 * * *" # 00:00 in Vietnam (UTC+7)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Ho_Chi_Minh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Count the activity
+        env:
+          # Read-only token of the profile's owner: the default token cannot see private repositories.
+          GH_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
+        run: python3 assets/collect.py "$RUNNER_TEMP/stats.json"
+
+      - name: Draw the panel
+        run: python3 assets/stats.py "$RUNNER_TEMP/stats.json"
+
+      - name: Save it
+        run: |
+          git add assets/activity-dark.svg assets/activity-light.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update activity"
+          git push

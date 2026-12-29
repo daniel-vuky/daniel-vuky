@@ -123,21 +123,26 @@ def button(theme, c, name, label, accent):
     save(f"link-{name}", theme, w, h, label, body)
 
 
-for theme, c in THEMES.items():
-    terminal(theme, c)
-    product(theme, c, "vibe-flow", "vibe-flow", ["From idea to reviewed pull", "request, with you approving", "every step."], "JavaScript", "#f1e05a", c["violet"])
-    product(theme, c, "server-control-panel", "Server Control Panel", ["Run your Docker Compose", "server from the browser,", "not SSH."], "Go", "#00add8", c["cyan"])
-    product(theme, c, "folio", "Folio", ["A writing-first wiki you host", "yourself, with instant", "full-text search."], "TypeScript", "#3178c6", c["blue"])
-    product(theme, c, "ops-copilot", "ops-copilot", ["Watches alerts and CVEs,", "investigates with Claude and", "suggests a fix."], "Go", "#00add8", c["red"], public=False)
-    product(theme, c, "reels", "Reels", ["Turns an idea into a narrated", "vertical video, approved over", "Telegram."], "Python", "#3572a5", c["orange"], public=False)
-    product(theme, c, "my-super-app", "my-super-app", ["One launchpad for all my apps,", "with the news from their", "AI agents."], "In design", c["soft"], c["green"], public=False)
-    cert(theme, c, "github", "GH", "Agentic AI Developer", "GitHub Certified", c["violet"])
-    cert(theme, c, "ceh", "CEH", "Certified Ethical Hacker", "EC-Council", c["red"])
-    cert(theme, c, "gcp", "GCP", "Professional Data Engineer", "Google Cloud", c["blue"])
-    cert(theme, c, "aws", "AWS", "AWS Solutions Architect", "Associate", c["amber"])
-    cert(theme, c, "adobe-architect", "ACM", "Adobe Commerce Architect", "Certified Master", c["orange"])
-    cert(theme, c, "adobe-developer", "ACE", "Adobe Commerce Developer", "Certified Expert", c["orange"])
-    button(theme, c, "website", "website", c["green"])
-    button(theme, c, "linkedin", "linkedin", c["blue"])
-    button(theme, c, "email", "email", c["amber"])
-    button(theme, c, "credly", "credly", c["orange"])
+def main():
+    for theme, c in THEMES.items():
+        terminal(theme, c)
+        product(theme, c, "vibe-flow", "vibe-flow", ["From idea to reviewed pull", "request, with you approving", "every step."], "JavaScript", "#f1e05a", c["violet"])
+        product(theme, c, "server-control-panel", "Server Control Panel", ["Run your Docker Compose", "server from the browser,", "not SSH."], "Go", "#00add8", c["cyan"])
+        product(theme, c, "folio", "Folio", ["A writing-first wiki you host", "yourself, with instant", "full-text search."], "TypeScript", "#3178c6", c["blue"])
+        product(theme, c, "ops-copilot", "ops-copilot", ["Watches alerts and CVEs,", "investigates with Claude and", "suggests a fix."], "Go", "#00add8", c["red"], public=False)
+        product(theme, c, "reels", "Reels", ["Turns an idea into a narrated", "vertical video, approved over", "Telegram."], "Python", "#3572a5", c["orange"], public=False)
+        product(theme, c, "my-super-app", "my-super-app", ["One launchpad for all my apps,", "with the news from their", "AI agents."], "In design", c["soft"], c["green"], public=False)
+        cert(theme, c, "github", "GH", "Agentic AI Developer", "GitHub Certified", c["violet"])
+        cert(theme, c, "ceh", "CEH", "Certified Ethical Hacker", "EC-Council", c["red"])
+        cert(theme, c, "gcp", "GCP", "Professional Data Engineer", "Google Cloud", c["blue"])
+        cert(theme, c, "aws", "AWS", "AWS Solutions Architect", "Associate", c["amber"])
+        cert(theme, c, "adobe-architect", "ACM", "Adobe Commerce Architect", "Certified Master", c["orange"])
+        cert(theme, c, "adobe-developer", "ACE", "Adobe Commerce Developer", "Certified Expert", c["orange"])
+        button(theme, c, "website", "website", c["green"])
+        button(theme, c, "linkedin", "linkedin", c["blue"])
+        button(theme, c, "email", "email", c["amber"])
+        button(theme, c, "credly", "credly", c["orange"])
+
+
+if __name__ == "__main__":
+    main()

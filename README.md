@@ -44,6 +44,14 @@ cloud:    [AWS, Azure, Google Cloud, Docker, Kubernetes, Cloudflare]
 security: [ethical hacking]
 ```
 
+### `$ git log --since="1 year ago"`
+
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg" /><img src="assets/activity-light.svg" width="100%" alt="12 months of commits, pull requests and issues, public and private, one square per day" /></picture>
+
+</div>
+
 ### `$ ./contact`
 
 <div align="center">
