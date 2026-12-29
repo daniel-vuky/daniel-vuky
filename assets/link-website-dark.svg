@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="36" viewBox="0 0 128 36" role="img">
+<title>website</title>
+<style>
+.in{animation:in .35s ease-out backwards}
+.cover{transform:scaleX(0);transform-box:fill-box;transform-origin:100% 50%;animation-name:type;animation-fill-mode:backwards}
+.px{animation:px .4s ease-out backwards}
+.cursor{animation:blink 1.1s steps(1) infinite}
+@keyframes in{from{opacity:0}}
+@keyframes type{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes px{from{opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".75" y=".75" width="126.5" height="34.5" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/><text x="64.0" y="23" fill="#3fb950" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" font-weight="600" text-anchor="middle" >website</text>
+</svg>
